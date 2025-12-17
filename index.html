@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A hands-on session teaching Machine Learning concepts and their application for mental health professionals.">
+  <meta name="keywords" content="Machine Learning, Mental Health, Classification, Logistic Regression, Clinical ML">
+  <title>Machine Learning for Mental Health Professionals</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-content">
+      <div class="nav-logo">ML for Mental Health</div>
+      <ul class="nav-links">
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#classification">Classification</a></li>
+        <li><a href="#demos">Interactive Demos</a></li>
+        <li><a href="#notebook">Notebook</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-in">
+        <span class="hero-badge-dot"></span>
+        Hands-on Workshop
+      </div>
+      <h1 class="animate-fade-in animate-delay-1">Machine Learning for<br>Mental Health Professionals</h1>
+      <p class="hero-description animate-fade-in animate-delay-2">
+        A hands-on session teaching ML concepts—primarily classification—and their clinical applications. Learn to
+        understand, evaluate, and apply ML tools in mental health practice.
+      </p>
+      <div class="hero-buttons animate-fade-in animate-delay-3">
+        <a href="https://colab.research.google.com/drive/1u_xvbOqyVPRAhSvpFFlbSdyDq4BRD__g?usp=sharing"
+          class="btn btn-primary" target="_blank">
+          Open Colab Notebook →
+        </a>
+        <a href="#introduction" class="btn btn-secondary">
+          Learn More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is Machine Learning -->
+  <section class="section" id="introduction">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Foundation</span>
+        <h2>What Is Machine Learning?</h2>
+        <p>Understanding the core concept that powers modern clinical prediction tools</p>
+      </div>
+
+      <div class="content-block reveal">
+        <div class="callout callout-highlight">
+          <h4>The One-Sentence Definition</h4>
+          <p style="font-size: 1.25rem; color: var(--color-text); margin: 0;">
+            ML is a system that <strong>learns patterns from past patients</strong> to make <strong>predictions about
+              new patients</strong>.
+          </p>
+        </div>
+
+        <h3 class="mt-2xl">Clinical Analogy</h3>
+        <p>Think about how you diagnose depression. You don't follow a rigid flowchart for every patient. Instead, over
+          years of training, you've seen hundreds of patients, learned to recognize patterns (sleep disturbance +
+          anhedonia + low mood + duration > 2 weeks), and now you can make predictions about new patients.</p>
+        <p><strong>Machine Learning does exactly this—but with data instead of clinical experience.</strong></p>
+
+        <h3 class="mt-2xl">The Three-Step Mental Model</h3>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Experience</h4>
+              <p>The model sees many examples (like a resident seeing many patients)</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Pattern Recognition</h4>
+              <p>It learns what features matter (like noticing PHQ-9 scores correlate with outcomes)</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Prediction</h4>
+              <p>It applies learned patterns to new, unseen cases</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-2xl">What ML is NOT</h3>
+        <ul class="feature-list" style="--check-color: #ef4444;">
+          <li>Not a magic black box that "just knows"</li>
+          <li>Not replacing clinical judgment</li>
+          <li>Not 100% accurate (just like any diagnostic tool)</li>
+        </ul>
+
+        <div class="callout mt-2xl">
+          <h4>Key Insight for Clinicians</h4>
+          <p style="margin: 0;">You already think in ML terms. When you say "patients with this presentation typically
+            respond to SSRIs," you're making a prediction based on patterns. <strong>ML formalizes and scales this
+              process.</strong></p>
+        </div>
+
+        <blockquote class="mt-2xl">
+          ML is a tool. Like an MRI. Powerful, but requires interpretation.
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Applications -->
+  <section class="section section-alt" id="applications">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Real-World Impact</span>
+        <h2>Applications in Mental Health</h2>
+        <p>Machine learning is transforming mental health practice by enabling prediction, personalization, and early
+          detection</p>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card card-glass">
+          <h3>Early Detection</h3>
+          <p>Identifying mental health conditions before they become severe through pattern recognition in patient data
+            and behavior.</p>
+        </div>
+        <div class="card card-glass">
+          <h3>Risk Assessment</h3>
+          <p>Predicting suicide risk, relapse probability, and crisis events using historical patient data and current
+            indicators.</p>
+        </div>
+        <div class="card card-glass">
+          <h3>Treatment Prediction</h3>
+          <p>Personalizing treatment plans by predicting which interventions are most likely to work for specific
+            patient profiles.</p>
+        </div>
+        <div class="card card-glass">
+          <h3>Therapy Analysis</h3>
+          <p>Analyzing therapy notes and speech patterns to track progress and identify concerning changes.</p>
+        </div>
+        <div class="card card-glass">
+          <h3>Digital Phenotyping</h3>
+          <p>Continuous patient monitoring through smartphone data, sleep patterns, and activity levels.</p>
+        </div>
+        <div class="card card-glass">
+          <h3>Resource Allocation</h3>
+          <p>Optimizing clinical resources by predicting patient needs and treatment duration.</p>
+        </div>
+      </div>
+
+      <div class="image-container reveal mt-2xl">
+        <img src="assets/Gemini_Generated_Image_qiap5iqiap5iqiap.jpg"
+          alt="Machine Learning in Mental Health Applications">
+      </div>
+    </div>
+  </section>
+
+  <!-- Types of ML Problems -->
+  <section class="section" id="types">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Core Concepts</span>
+        <h2>Types of ML Problems</h2>
+        <p>Every ML application in mental health falls into one of these three fundamental question types</p>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card card-highlight">
+          <h3 class="text-gradient">Classification</h3>
+          <p><strong>"Which category does this belong to?"</strong></p>
+          <p>Given patient data, which predefined group does this patient fall into?</p>
+          <p class="mt-lg" style="font-size: 0.875rem; color: var(--color-text-muted);">Example: High/Low suicide risk,
+            Depression vs. Anxiety diagnosis</p>
+        </div>
+        <div class="card">
+          <h3>Regression</h3>
+          <p><strong>"How much?" or "What value?"</strong></p>
+          <p>Given patient data, predict a continuous number.</p>
+          <p class="mt-lg" style="font-size: 0.875rem; color: var(--color-text-muted);">Example: Predicted PHQ-9 score
+            in 6 weeks, Days until likely relapse</p>
+        </div>
+        <div class="card">
+          <h3>Clustering</h3>
+          <p><strong>"What natural groups exist?"</strong></p>
+          <p>Can we discover hidden subgroups in our patient population?</p>
+          <p class="mt-lg" style="font-size: 0.875rem; color: var(--color-text-muted);">Example: Depression subtypes,
+            Treatment response groups</p>
+        </div>
+      </div>
+
+      <div class="image-grid reveal">
+        <div class="image-card">
+          <img src="assets/Gemini_Generated_Image_q89kepq89kepq89k.png" alt="Classification Visualization">
+        </div>
+        <div class="image-card">
+          <img src="assets/Gemini_Generated_Image_h9a9v1h9a9v1h9a9.png" alt="Regression Visualization">
+        </div>
+        <div class="image-card">
+          <img src="assets/Gemini_Generated_Image_3xi1f13xi1f13xi1.png" alt="Clustering Visualization">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep Dive: Classification -->
+  <section class="section section-alt" id="classification">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Deep Dive</span>
+        <h2>Understanding Classification</h2>
+        <p>Classification is the most common ML task in mental health because clinical work is fundamentally about
+          categorization</p>
+      </div>
+
+      <div class="content-block reveal">
+        <p>Diagnosing, risk-stratifying, and treatment-selecting are all classification problems. Here are the three
+          main types:</p>
+
+        <div class="grid-3 mt-2xl">
+          <div class="card">
+            <h3>Binary Classification</h3>
+            <p><strong>Exactly two outcomes</strong> — yes/no, positive/negative</p>
+            <p class="mt-md" style="color: var(--color-text-muted);">Example: Suicide risk (High/Low), Treatment
+              response (Yes/No)</p>
+          </div>
+          <div class="card">
+            <h3>Multiclass Classification</h3>
+            <p><strong>Multiple categories</strong>, but each patient gets exactly ONE label</p>
+            <p class="mt-md" style="color: var(--color-text-muted);">Example: Primary diagnosis (Depression vs. Anxiety
+              vs. Bipolar)</p>
+          </div>
+          <div class="card">
+            <h3>Multilabel Classification</h3>
+            <p><strong>Multiple labels simultaneously</strong> for each patient</p>
+            <p class="mt-md" style="color: var(--color-text-muted);">Example: Comorbidities (Depression AND Anxiety AND
+              PTSD)</p>
+          </div>
+        </div>
+
+        <div class="classification-images mt-2xl">
+          <div class="classification-image-card">
+            <img src="assets/Gemini_Generated_Image_9kq3vl9kq3vl9kq3.png" alt="Binary Classification">
+            <p class="image-label">Binary Classification</p>
+          </div>
+          <div class="classification-image-card">
+            <img src="assets/Gemini_Generated_Image_x1pv44x1pv44x1pv.jpg" alt="Multiclass Classification">
+            <p class="image-label">Multiclass Classification</p>
+          </div>
+          <div class="classification-image-card">
+            <img src="assets/Gemini_Generated_Image_6iltrt6iltrt6ilt.png" alt="Multilabel Classification">
+            <p class="image-label">Multilabel Classification</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Data to Model Input -->
+  <section class="section" id="demos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Hands-On Learning</span>
+        <h2>From Patient Data to Model Input</h2>
+        <p>Explore how clinical information gets translated into data that ML models can understand</p>
+      </div>
+
+      <div class="content-block reveal">
+        <div class="callout">
+          <h4>What ML Actually Sees</h4>
+          <p><strong>You see a person. ML sees numbers.</strong></p>
+          <p style="margin: 0;">This isn't a limitation—it's a translation. Your job is to ensure the translation
+            captures what matters.</p>
+        </div>
+
+        <!-- Learning Paradigms Table -->
+        <div class="table-container mt-2xl">
+          <table>
+            <thead>
+              <tr>
+                <th>Paradigm</th>
+                <th>Mental Health Use Case</th>
+                <th>Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Supervised</strong></td>
+                <td>Predicting depression risk</td>
+                <td>Many labeled cases</td>
+              </tr>
+              <tr>
+                <td><strong>Unsupervised</strong></td>
+                <td>Finding subtypes</td>
+                <td>No labels required</td>
+              </tr>
+              <tr>
+                <td><strong>Semi-Supervised</strong></td>
+                <td>Large datasets with few expert labels</td>
+                <td>Some labels + many unlabeled rows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Key Terms Table -->
+        <h3 class="mt-2xl">Key Terms</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>What It Means</th>
+                <th>Clinical Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Feature</strong></td>
+                <td>A measurable attribute</td>
+                <td>PHQ-9 score, sleep hours, age</td>
+              </tr>
+              <tr>
+                <td><strong>Label</strong></td>
+                <td>The outcome you're predicting</td>
+                <td>Depression diagnosis, relapse</td>
+              </tr>
+              <tr>
+                <td><strong>Row</strong></td>
+                <td>One patient</td>
+                <td>All of Patient A's information</td>
+              </tr>
+              <tr>
+                <td><strong>Training Data</strong></td>
+                <td>Past patients ML learns from</td>
+                <td>Your clinic's historical records</td>
+              </tr>
+              <tr>
+                <td><strong>Test Data</strong></td>
+                <td>New patients ML predicts on</td>
+                <td>Today's intake appointments</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Dataset Explorer Demo -->
+        <div class="demo-container mt-2xl">
+          <div class="demo-header">
+            <div class="demo-icon">1</div>
+            <div class="demo-title">
+              <h3>Try It: Dataset Explorer</h3>
+              <p>Explore what a mental health dataset looks like</p>
+            </div>
+          </div>
+          <div class="demo-frame demo-frame-tall">
+            <iframe src="https://aryan0777-app-dataset.hf.space" loading="lazy" title="Dataset Explorer"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Feature Engineering</span>
+        <h2>What Makes a Good Feature?</h2>
+        <p>Not all data helps. Choosing the right features is critical for model performance.</p>
+      </div>
+
+      <div class="content-block reveal">
+        <div class="grid-2">
+          <div>
+            <h3>Good Features Are:</h3>
+            <ul class="feature-list">
+              <li><strong>Measurable</strong> — Can be quantified consistently</li>
+              <li><strong>Relevant</strong> — Actually connected to the outcome</li>
+              <li><strong>Available</strong> — You can realistically collect it</li>
+              <li><strong>Ethical</strong> — Appropriate to use for prediction</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Why Features Matter</h3>
+            <p><strong>Good features</strong> closely relate to the diagnosis (PHQ-9, sleep hours, social activity)</p>
+            <p><strong>Bad features</strong> have no clinical connection (shoe size, favorite color)</p>
+            <blockquote style="margin-top: var(--space-lg);">Good features = good predictions.</blockquote>
+          </div>
+        </div>
+
+        <!-- Feature Selection Demo -->
+        <div class="demo-container mt-2xl">
+          <div class="demo-header">
+            <div class="demo-icon">2</div>
+            <div class="demo-title">
+              <h3>Try It: Feature Selection</h3>
+              <p>See how different features impact model quality</p>
+            </div>
+          </div>
+          <div class="demo-frame demo-frame-tall">
+            <iframe src="https://aryan0777-features.hf.space" loading="lazy" title="Feature Selection Demo"></iframe>
+          </div>
+        </div>
+
+        <!-- EDA Demo -->
+        <div class="demo-container mt-2xl">
+          <div class="demo-header">
+            <div class="demo-icon">3</div>
+            <div class="demo-title">
+              <h3>Try It: Exploratory Data Analysis</h3>
+              <p>Visualize distributions and relationships in the data</p>
+            </div>
+          </div>
+          <div class="demo-frame demo-frame-tall">
+            <iframe src="https://aryan0777-eda.hf.space" loading="lazy" title="EDA Demo"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Splits -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Model Evaluation</span>
+        <h2>Understanding Data Splits</h2>
+        <p>How we ensure models work on patients they've never seen before</p>
+      </div>
+
+      <div class="content-block reveal">
+        <h3>The Three-Way Data Split</h3>
+        <ol class="numbered-list mt-xl">
+          <li>
+            <div>
+              <strong>Training Set (70%)</strong>
+              <p style="margin: var(--space-sm) 0 0;">The model sees features AND labels. It learns patterns.</p>
+              <p style="color: var(--color-text-muted); font-size: 0.875rem;">Analogy: Lectures</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Validation Set (15%)</strong>
+              <p style="margin: var(--space-sm) 0 0;">Used to tune the model and check progress. We adjust the model
+                based on this.</p>
+              <p style="color: var(--color-text-muted); font-size: 0.875rem;">Analogy: Practice Exams</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Test Set (15%)</strong>
+              <p style="margin: var(--space-sm) 0 0;">Used only ONCE at the end. An unbiased estimate of real-world
+                performance.</p>
+              <p style="color: var(--color-text-muted); font-size: 0.875rem;">Analogy: Board Exam</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="image-container mt-2xl">
+          <img src="assets/Gemini_Generated_Image_po0d5mpo0d5mpo0d.jpg" alt="Data Splits Visualization">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training & Loss Function -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Model Training</span>
+        <h2>Training & Loss Function</h2>
+        <p>Understanding how models learn from their mistakes</p>
+      </div>
+
+      <div class="content-block reveal">
+        <div class="callout">
+          <h4>The Simplest Definition</h4>
+          <p style="font-size: 1.125rem; margin: 0;"><strong>Loss is just a number that tells us how wrong the model's
+              prediction is.</strong><br>Higher loss = more wrong. Lower loss = less wrong.</p>
+        </div>
+
+        <div class="image-container mt-2xl">
+          <img src="assets/Gemini_Generated_Image_u63gybu63gybu63g.jpg" alt="Loss Function Concept">
+        </div>
+
+        <blockquote class="mt-2xl">
+          The Goal of Training: Make the loss as small as possible.
+        </blockquote>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Logistic Regression -->
+  <section class="section" id="logistic-regression">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Algorithm Deep Dive</span>
+        <h2>Logistic Regression</h2>
+        <p>"Drawing a Line Between Groups" — The foundation of clinical classification</p>
+      </div>
+
+      <div class="content-block reveal">
+        <!-- Logistic Regression Demo -->
+        <div class="demo-container">
+          <div class="demo-header">
+            <div class="demo-icon">4</div>
+            <div class="demo-title">
+              <h3>Try It: Logistic Regression Visualization</h3>
+              <p>See how logistic regression draws decision boundaries</p>
+            </div>
+          </div>
+          <div class="demo-frame demo-frame-tall">
+            <iframe src="https://aryan0777-logistic-regression.hf.space" loading="lazy"
+              title="Logistic Regression Demo"></iframe>
+          </div>
+        </div>
+
+        <!-- Logistic Regression Concept Image -->
+        <div class="image-container mt-2xl">
+          <img src="assets/Gemini_Generated_Image_ad563qad563qad56.png"
+            alt="Logistic Regression: From Scores to Probabilities">
+        </div>
+
+        <h3 class="mt-2xl">Loss Function for Logistic Regression</h3>
+
+        <!-- Loss Function Demo -->
+        <div class="demo-container mt-2xl">
+          <div class="demo-header">
+            <div class="demo-icon">5</div>
+            <div class="demo-title">
+              <h3>Try It: Loss Function Explorer</h3>
+              <p>Understand how the loss function guides learning</p>
+            </div>
+          </div>
+          <div class="demo-frame demo-frame-tall">
+            <iframe src="https://aryan0777-loss-function-logistic-regression.hf.space" loading="lazy"
+              title="Loss Function Demo"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Evaluation</span>
+        <h2>Model Metrics</h2>
+        <p>How to measure if your model is actually useful in clinical practice</p>
+      </div>
+
+      <div class="content-block reveal">
+        <div class="image-container">
+          <img src="assets/Gemini_Generated_Image_b5bq9fb5bq9fb5bq.jpg" alt="Model Metrics Overview">
+        </div>
+
+        <!-- Metrics Demo -->
+        <div class="demo-container mt-2xl">
+          <div class="demo-header">
+            <div class="demo-icon">6</div>
+            <div class="demo-title">
+              <h3>Try It: Metrics Explorer</h3>
+              <p>Understand accuracy, precision, recall, and F1-score</p>
+            </div>
+          </div>
+          <div class="demo-frame demo-frame-tall">
+            <iframe src="https://aryan0777-metrics.hf.space" loading="lazy" title="Metrics Demo"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" id="notebook">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Next Steps</span>
+        <h2>Ready to Practice?</h2>
+        <p>Open the Colab notebooks to start coding and apply what you've learned</p>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="card card-highlight">
+          <h3>Logistic Regression Notebook</h3>
+          <p>Focused tutorial on logistic regression for mental health classification.</p>
+          <a href="https://colab.research.google.com/drive/1u_xvbOqyVPRAhSvpFFlbSdyDq4BRD__g?usp=sharing"
+            class="btn btn-primary mt-lg" target="_blank">
+            Open Notebook →
+          </a>
+        </div>
+        <div class="card">
+          <h3>Complete ML Tutorial</h3>
+          <p>Full notebook covering Logistic Regression, SVM, and Decision Trees.</p>
+          <a href="https://colab.research.google.com/drive/15YlKt4NZLehuy1LWCRg7qiysZtO4UYMJ?usp=sharing"
+            class="btn btn-secondary mt-lg" target="_blank">
+            Open Full Notebook →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Machine Learning for Mental Health Professionals — A Hands-On Workshop</p>
+      <p class="mt-md" style="color: var(--color-text-muted);">Built with care for clinical understanding</p>
+    </div>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    // Navigation scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Reveal on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 150;
+        if (elementTop < windowHeight - revealPoint) {
+          el.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // Initial check
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
